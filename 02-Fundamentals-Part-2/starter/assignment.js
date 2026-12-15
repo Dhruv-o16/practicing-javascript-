@@ -529,11 +529,12 @@ function logger() {
   console.log('My name is Jonas!');
 }
 
-// Calling/ running/ invoking the function
+// Calling/running/invoking the function
 logger();
 logger();
 */
 
+// Receive input data (parameters) and return output data.
 /*
 function fruitProcessor(apples, oranges) {
   console.log(apples, oranges);
@@ -541,7 +542,7 @@ function fruitProcessor(apples, oranges) {
   return juice;
 }
 
-// Using the function with arguments 5 and 0
+// using the function with arguments 5 and 0
 const appleJuice = fruitProcessor(5, 0);
 console.log(appleJuice);
 
@@ -550,7 +551,7 @@ const appleOrangeJuice = fruitProcessor(2, 4);
 console.log(appleOrangeJuice);
 */
 
-// Function Declaration vs Function Expression
+// Function Declaration:
 /*
 function calcAge1(birthYear) {
   return 2037 - birthYear;
@@ -558,181 +559,24 @@ function calcAge1(birthYear) {
 
 const age1 = calcAge1(1991);
 
+// Function Expression:
 const calcAge2 = function (birthYear) {
   return 2037 - birthYear;
 };
-
 const age2 = calcAge2(1991);
-console.log(age1, age2); // Both produce the same result
-*/
+console.log(age1, age2);
 
-// Arrow Functions
-// Arrow function with one parameter and implicit return
-/*
-const calcAge3 = birthYear => 2037 - birthYear;
-const age3 = calcAge3(1991);
-console.log(age3);
+// This works
+const age1 = calcAge1(1991);
 
-// Arrow function with multiple parameters and multiple lines of code
-const yearsUntilRetirement = (birthYear, firstName) => {
-  const age = 2037 - birthYear;
-  const retirement = 65 - age;
-  return `${firstName} retires in ${retirement} years!`;
-};
+function calcAge1(birthYear) {
+  return 2037 - birthYear;
+}
 
-console.log(yearsUntilRetirement(1991, 'Jonas'));
-*/
+// This would cause an error if placed before the function expression
+const age2 = calcAge2(1991);
 
-// Function calling Other Functions
-/*
-// Function to cut fruit into pieces
-const cutPieces = function (fruit) {
-  return fruit * 4;
-};
-
-// Function that uses the cutPieces function
-const fruitProcessor = function (apples, oranges) {
-  const applePieces = cutPieces(apples);
-  const orangePieces = cutPieces(oranges);
-
-  const juice = `Juice with ${applePieces} pieces of apple and ${orangePieces} pieces of orange`;
-  return juice;
-};
-
-console.log(fruitProcessor(2, 3));
-*/
-
-// Introduction to Arrays
-/*
-const friends = ['Michael', 'Steven', 'Peter'];
-console.log(friends);
-
-// Alternative syntax (less common)
-// const years = new Array(1991, 1984, 2008, 2020);
-// console.log(years);
-
-// Accessing array elements (using zero-based indexing):
-console.log(friends[0]);
-console.log(friends[2]);
-
-// Getting the array length
-console.log(friends.length);
-
-// Getting the last element
-console.log(friends[friends.length - 1]);
-
-// Arrays can be mutated even when declared with const:
-friends[1] = 'Jay';
-console.log(friends);
-
-// Arrays can hold values of different types:
-const jonas = ['Jonas', 'Schmedtmann', 2037 - 1991, 'teacher', friends];
-console.log(jonas);
-*/
-
-// Example of using arrays with functions:
-/*
-const calcAge = function (birthYear) {
+const calcAge2 = function (birthYear) {
   return 2037 - birthYear;
 };
-
-const years = [1990, 1967, 2002, 2010, 2018];
-
-const ages = [
-  calcAge(years[0]),
-  calcAge(years[1]),
-  calcAge(years[years.length - 1]),
-];
-console.log(ages);
-*/
-
-// Basic Array operations (Methods)
-// Adding Elements:
-/*
-const friends = ['Michael', 'Steven', 'Peter'];
-
-// Add to end
-friends.push('Jay');
-console.log(friends);
-
-// Add to beginning
-friends.unshift('John');
-console.log(friends);
-
-// Push and unshift both return the new array length:
-const newLength = friends.push('Andrew');
-console.log(newLength);
-
-// Removing Elements:
-
-// Remove from end
-const popped = friends.pop();
-console.log(friends);
-
-// Remove from beginning
-const shifted = friends.shift();
-console.log(friends);
-console.log(shifted);
-
-// Finding Elements:
-console.log(friends.indexOf('Steven'));
-console.log(friends.indexOf('Bob'));
-
-// ES6 method - return boolean
-console.log(friends.includes('Steven'));
-console.log(friends.includes('Bob'));
-
-// The includes method is useful for conditionals:
-if (friends.includes('Peter')) {
-  console.log('You have a friend called Peter!');
-}
-*/
-
-// Introduction to Objects
-/*
-const jonas = {
-  firstName: 'Jonas',
-  lastName: 'Schmedtmann',
-  age: 2037 - 1991,
-  job: 'teacher',
-  friends: ['Michael', 'Peter', 'Steven']
-};
-*/
-
-// Dot vs. Bracket Notation / There are two ways to access object properties:
-// Dot Notation:
-/*
-const jonas = {
-  firstName: 'Jonas',
-  lastName: 'Schmedtmann',
-  age: 2037 - 1991,
-  job: 'teacher',
-  friends: ['Michael', 'Peter', 'Steven'],
-};
-console.log(jonas.lastName);
-
-// Bracket Notation:
-console.log(jonas['lastName']);
-// The main difference is that bracket notation allows us to use expressions:
-
-const nameKey = 'Name';
-console.log(jonas['first' + nameKey]);
-console.log(jonas['last' + nameKey]);
-// This would NOT work with dot notation:
-// console.log(jonas.'last' + nameKey); // Error
-
-// Bracket notation is useful when we don't know which property to access until runtime:
-const interestedIn = prompt('What do you want to know about Jonas?');
-
-if (jonas[interestedIn]) {
-  console.log(jonas[interestedIn]);
-} else {
-  console.log(
-    'Wrong request! Choose between firstName, lastName, age, job and friends.',
-  );
-}
-// We can also add new properties to objects using either notation:
-jonas.location = 'Portugal';
-jonas['twitter'] = '@jonasschmedtmann';
-console.log(jonas);
 */
